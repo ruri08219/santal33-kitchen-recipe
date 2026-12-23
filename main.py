@@ -11,7 +11,7 @@ import sys
 ENTRY = """Santal 33 at the Kitchen Table (100 g)
 Beginner recipe inspired by Santal 33: sandalwood, cardamom,
 iris, violet, ambrox, leather, papyrus, cedar. Need a 0.1 g
-scale, beaker, amber bottle; weigh, don't count drops:
+scale, beaker, amber spray bottle; weigh, don't count drops:
 Perfumer's alcohol 82.0 g; sandalwood oil 5.0 g; cedarwood oil
 2.5 g; ambroxan (10% in DPG) 3.0 g; iris/orris butter (10%
 dilution) 2.0 g; violet leaf absolute (10% dilution) 1.0 g;
