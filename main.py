@@ -31,6 +31,7 @@ skin, away from eyes and flames.
 """
 
 
+# Brief gate: entry must be 1-1000 chars; fail before writing if outside.
 MIN_CHARS = 1
 MAX_CHARS = 1000
 
