@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Santal 33 at the Kitchen Table — make.fun entry.
+"""Write the Santal 33 beginner recipe entry (100 g, 18% parfum).
 
-Writes one beginner DIY perfume recipe (at most 1000 characters)
-to /output/entry.txt. Standard library only.
+Stdlib only. Writes UTF-8 text to /output/entry.txt, falling back
+to ./output/entry.txt when /output cannot be created or written.
+Exits 1 if the entry is outside the 1-1000 character gate.
 """
 
 import os
@@ -30,26 +31,39 @@ skin, away from eyes and flames.
 """
 
 
-def main() -> int:
-    text = ENTRY
-    if not 1 <= len(text) <= 1000 or not text.strip():
-        print(f"entry text out of gate: {len(text)} characters", file=sys.stderr)
+MIN_CHARS = 1
+MAX_CHARS = 1000
+
+
+def write_entry():
+    """Write ENTRY, preferring /output and falling back to ./output."""
+    for directory in ("/output", "./output"):
+        try:
+            os.makedirs(directory, exist_ok=True)
+            path = os.path.join(directory, "entry.txt")
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(ENTRY)
+            return path
+        except OSError:
+            continue
+    return None
+
+
+def main():
+    count = len(ENTRY)
+    if not MIN_CHARS <= count <= MAX_CHARS:
+        print(
+            f"error: entry is {count} chars, gate is {MIN_CHARS}-{MAX_CHARS}",
+            file=sys.stderr,
+        )
         return 1
-
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-    except OSError:
-        here = os.path.dirname(os.path.abspath(__file__))
-        out_dir = os.path.join(here, "output")
-        os.makedirs(out_dir, exist_ok=True)
-
-    dest = os.path.join(out_dir, "entry.txt")
-    with open(dest, "w", encoding="utf-8") as fh:
-        fh.write(text)
-    print(f"wrote {dest} ({len(text)} characters)")
+    path = write_entry()
+    if path is None:
+        print("error: could not write entry.txt", file=sys.stderr)
+        return 1
+    print(f"OK: {path} written, {count} chars (gate {MIN_CHARS}-{MAX_CHARS})")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
